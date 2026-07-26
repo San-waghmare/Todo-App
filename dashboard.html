@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusList | Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="dashboard">
+  <div class="dashboard-shell">
+    <header class="topbar">
+      <a class="brand" href="dashboard.html"><span class="brand-mark">✓</span> FocusList</a>
+      <button id="logoutButton" class="logout-button" type="button"><span class="logout-icon">↪</span> Log out</button>
+    </header>
+
+    <main class="dashboard-main">
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow">Your workspace</p>
+          <h1>Good morning, <span id="userName">friend</span>.</h1>
+          <p class="muted">What would you like to accomplish today?</p>
+        </div>
+        <div class="date-chip"><span class="calendar-icon">▣</span> <span id="todayDate"></span></div>
+      </section>
+
+      <section class="stats-grid" aria-label="Task summary">
+        <article class="stat-card"><span class="stat-label">Total tasks</span><strong id="totalCount">0</strong><span class="stat-detail">in your list</span></article>
+        <article class="stat-card accent-card"><span class="stat-label">Completed</span><strong id="completedCount">0</strong><span class="stat-detail">great work</span></article>
+        <article class="stat-card"><span class="stat-label">Remaining</span><strong id="remainingCount">0</strong><span class="stat-detail">to keep moving</span></article>
+      </section>
+
+      <section class="tasks-section">
+        <div class="section-heading">
+          <div>
+            <h2>My tasks</h2>
+            <p class="muted">Capture it now, finish it later.</p>
+          </div>
+          <div class="filter-tabs" role="group" aria-label="Filter tasks">
+            <button class="filter-tab active" data-filter="all" type="button">All</button>
+            <button class="filter-tab" data-filter="active" type="button">Active</button>
+            <button class="filter-tab" data-filter="completed" type="button">Done</button>
+          </div>
+        </div>
+
+        <form id="taskForm" class="task-form">
+          <label class="sr-only" for="taskInput">New task</label>
+          <input id="taskInput" type="text" placeholder="What needs to be done?" maxlength="120" autocomplete="off" required>
+          <button class="button button-primary" type="submit"><span>+</span> Add task</button>
+        </form>
+
+        <div id="taskList" class="task-list"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-icon">✓</div>
+          <h3>Nothing here yet</h3>
+          <p class="muted">Add a task above and make today count.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
